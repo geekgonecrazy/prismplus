@@ -4,7 +4,6 @@ import (
 	"errors"
 	"fmt"
 	"log"
-	"os"
 	"strings"
 	"time"
 
@@ -38,7 +37,8 @@ func rtmpConnectionHandler(conn *rtmp.Conn) {
 	streams, err := conn.Streams()
 	if err != nil {
 		fmt.Println("can't retrieve streams:", err)
-		os.Exit(1)
+		conn.Close()
+		return
 	}
 
 	// Mark session as active and stash headers for replay on new destinations
@@ -83,8 +83,9 @@ func rtmpConnectionHandler(conn *rtmp.Conn) {
 	for _, destination := range session.Destinations {
 		err := destination.RTMP.Disconnect()
 		if err != nil {
+			// A destination failing to disconnect cleanly shouldn't take
+			// down the whole server (and every other live session with it)
 			fmt.Println(err)
-			os.Exit(1)
 		}
 	}
 
