@@ -3,7 +3,7 @@ module github.com/geekgonecrazy/prismplus
 go 1.15
 
 require (
-	github.com/geekgonecrazy/rtmp-lib v0.0.0-20261219064249-259f751605ba
+	github.com/geekgonecrazy/rtmp-lib v0.0.0-20261219064407-c27c78b0266a
 	github.com/kr/pretty v0.3.0 // indirect
 	github.com/labstack/echo/v4 v4.6.3
 	github.com/mattn/go-colorable v0.1.12 // indirect

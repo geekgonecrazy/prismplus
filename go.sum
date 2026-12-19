@@ -6,6 +6,8 @@ github.com/geekgonecrazy/rtmp-lib v0.0.0-20220117215435-0613a79061b3 h1:K/5mz195
 github.com/geekgonecrazy/rtmp-lib v0.0.0-20220117215435-0613a79061b3/go.mod h1:8S42yR8Bh2uOOhbkA9w8zIMBY7Aq6NfpVdXh53m3bKw=
 github.com/geekgonecrazy/rtmp-lib v0.0.0-20261219064249-259f751605ba h1:sUVQuTlTw5q522udSlW/DNf+rt3ZVmr37kfbGUEo8UI=
 github.com/geekgonecrazy/rtmp-lib v0.0.0-20261219064249-259f751605ba/go.mod h1:8S42yR8Bh2uOOhbkA9w8zIMBY7Aq6NfpVdXh53m3bKw=
+github.com/geekgonecrazy/rtmp-lib v0.0.0-20261219064407-c27c78b0266a h1:tNIHX7i1HskplN6+hMU6G4NZ2Kw3axI2W15mPqlEdjA=
+github.com/geekgonecrazy/rtmp-lib v0.0.0-20261219064407-c27c78b0266a/go.mod h1:8S42yR8Bh2uOOhbkA9w8zIMBY7Aq6NfpVdXh53m3bKw=
 github.com/golang-jwt/jwt v3.2.2+incompatible h1:IfV12K8xAKAnZqdXVzCZ+TOjboZ2keLg81eXfW3O+oY=
 github.com/golang-jwt/jwt v3.2.2+incompatible/go.mod h1:8pz2t5EyA70fFQQSrl6XZXzqecmYZeUEB8OUGHkxJ+I=
 github.com/kr/pretty v0.1.0/go.mod h1:dAy3ld7l9f0ibDNOQOHHMYYIIbhfbHSm3C4ZsoJORNo=
