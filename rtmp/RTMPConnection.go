@@ -97,6 +97,22 @@ func (r *RTMPConnection) WritePacket(p av.Packet) {
 	r.packets <- p
 }
 
+// writePacket writes a packet and immediately flushes it to the wire.
+//
+// Without the explicit flush, packets sit in the connection's internal
+// buffer and only reach the ingest server in ~100KB bursts. Strict ingest
+// endpoints such as YouTube's detect this as the stream arriving faster
+// than real time ("sending data too fast / please send 1 second per
+// second") and drop the connection, which shows up as repeated broken
+// pipe errors followed by reconnect loops.
+func (r *RTMPConnection) writePacket(p av.Packet) error {
+	if err := r.conn.WritePacket(p); err != nil {
+		return err
+	}
+
+	return r.conn.Flush()
+}
+
 func (r *RTMPConnection) Loop() error {
 	defer func() {
 		// recover from panic caused by trying to operate on closed socket or channel
@@ -108,7 +124,7 @@ func (r *RTMPConnection) Loop() error {
 	}()
 
 	for p := range r.packets {
-		if err := r.conn.WritePacket(p); err != nil {
+		if err := r.writePacket(p); err != nil {
 			r.conn = nil
 			fmt.Println(err)
 
